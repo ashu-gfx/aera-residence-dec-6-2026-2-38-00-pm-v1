@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-aera-sky: #467090;
+  --color-aera-sky-deep: #2b4c65;
+  --color-aera-ink: #141414;
+  --color-aera-muted: #71717a;
+  --color-aera-surface: #f5f5f6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    color: #141414;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom sleek range input for the 3D turntable scrubber */
+.aera-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.aera-scrubber:active {
+  cursor: grabbing;
+}
+
+.aera-scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(20, 20, 20, 0.14);
+}
+
+.aera-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #141414;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aera-scrubber::-webkit-slider-thumb:hover {
+  transform: scaleX(1.08);
+}
+
+.aera-scrubber::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(20, 20, 20, 0.14);
+}
+
+.aera-scrubber::-moz-range-thumb {
+  width: 44px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: #141414;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
